@@ -9,8 +9,8 @@
 
 | Ký hiệu | Họ tên | MSSV | Vai trò chính |
 |---|---|---|---|
-| SV A | | | Network, Compute, Automation (scripts) |
-| SV B | | | Security, Database, Monitoring, Docs |
+| SV A | Nguyễn Quang Huy | 24110095 | Network, Compute, Automation (scripts) |
+| SV B | Ngô Phúc Nguyên | 24110112 | Security, Database, Monitoring, Docs |
 
 ---
 
@@ -31,13 +31,17 @@
 
 ---
 
-## Tuần 1 (dd/mm – dd/mm): Nền tảng & Network
+## Tuần 1 (06/12 – 12/12): Nền tảng & Network
 
 ### Nhật ký chi tiết
 
 | Ngày | SV | US | Công việc | Giờ | AI hỗ trợ | Bằng chứng |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| 06/12 | A | US-0.2 | Cài AWS CLI v2 (winget/msi) và cfn-lint (uv); copy credentials Learner Lab; chạy `aws sts get-caller-identity` ra đúng Account ID | 1 | Claude: hướng dẫn các bước cài đặt và xử lý lỗi, tự thực hiện | evidence/tuan-1/US-0.2_sts-identity.png |
+| 06/12 | A | US-0.1 | Tạo repo GitHub, `.gitignore`, `README.md`, push cấu trúc thư mục, mời SV B | 1 | Claude: giải thích `.gitkeep` và nội dung `.gitignore`, tự thực hiện | xxxxxxx |
+| 06/12 | A | US-0.3 | Tạo 2 bucket S3 (us-east-1, us-west-2) bằng Console, bật Block Public Access, gắn tag | 1 | Claude: hướng dẫn các bước tạo, tự thực hiện | evidence/tuan-1/US-0.3_s3-bucket-list.png |
+| 06/12 | A | US-0.4 | Thêm quy ước đặt tên và tag vào README | 0.5 | Claude: gợi ý bảng quy ước, tự chỉnh giá trị | xxxxxxx |
+| 06/12 | A | US-0.5 | Tạo và điền worklog tuần 1 | 0.5 | Claude: hướng dẫn cách điền | xxxxxxx |
 
 ### Tổng kết tuần
 
@@ -47,8 +51,8 @@
 | SV B | | | |
 
 ### Kết quả & vướng mắc
-- **US đã xong:**
-- **US chưa xong / chuyển sang tuần sau:**
+- **US đã xong:** US-0.1, US-0.2, US-0.3, US-0.4, US-0.5
+- **US chưa xong / chuyển sang tuần sau:** US-0.6 (chưa hỏi giảng viên)
 - **Vướng mắc & cách xử lý:**
 - **Kế hoạch tuần sau:**
 
