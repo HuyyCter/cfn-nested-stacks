@@ -1,0 +1,16 @@
+# Password và tham số local — KHÔNG BAO GIỜ commit
+*.local.json
+
+# Credentials AWS lỡ copy vào repo
+.aws/
+credentials
+
+# File hệ thống / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Video demo (quá nặng, để link trong README)
+*.mp4
+*.mov
