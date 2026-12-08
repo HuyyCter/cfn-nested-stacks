@@ -38,10 +38,14 @@
 | Ngày | SV | US | Công việc | Giờ | AI hỗ trợ | Bằng chứng |
 |---|---|---|---|---|---|---|
 | 06/12 | A | US-0.2 | Cài AWS CLI v2 (winget/msi) và cfn-lint (uv); copy credentials Learner Lab; chạy `aws sts get-caller-identity` ra đúng Account ID | 1 | Claude: hướng dẫn các bước cài đặt và xử lý lỗi, tự thực hiện | evidence/tuan-1/US-0.2_sts-identity.png |
-| 06/12 | A | US-0.1 | Tạo repo GitHub, `.gitignore`, `README.md`, push cấu trúc thư mục, mời SV B | 1 | Claude: giải thích `.gitkeep` và nội dung `.gitignore`, tự thực hiện | xxxxxxx |
+| 06/12 | A | US-0.1 | Tạo repo GitHub, `.gitignore`, `README.md`, push cấu trúc thư mục, mời SV B | 1 | Claude: giải thích `.gitkeep` và nội dung `.gitignore`, tự thực hiện | b1a3795 |
 | 06/12 | A | US-0.3 | Tạo 2 bucket S3 (us-east-1, us-west-2) bằng Console, bật Block Public Access, gắn tag | 1 | Claude: hướng dẫn các bước tạo, tự thực hiện | evidence/tuan-1/US-0.3_s3-bucket-list.png |
-| 06/12 | A | US-0.4 | Thêm quy ước đặt tên và tag vào README | 0.5 | Claude: gợi ý bảng quy ước, tự chỉnh giá trị | xxxxxxx |
-| 06/12 | A | US-0.5 | Tạo và điền worklog tuần 1 | 0.5 | Claude: hướng dẫn cách điền | xxxxxxx |
+| 06/12 | A | US-0.4 | Thêm quy ước đặt tên và tag vào README | 0.5 | Claude: gợi ý bảng quy ước, tự chỉnh giá trị | 4fccb48 |
+| 06/12 | A | US-0.5 | Tạo và điền worklog tuần 1 | 0.5 | Claude: hướng dẫn cách điền | f84fe44 |
+| 07/12 | A | US-1.2 | Chốt tách `security.yaml` riêng để tránh phụ thuộc vòng giữa database và compute; phân tích kiến trúc, CIDR, route, Security Group | 0 | | |
+| 07/12 | A | US-1.3 | Học YAML, khung template, các hàm nội tại (`!Ref`, `!GetAtt`, `!Sub`, `!Join`, `!Select`, `!GetAZs`, `!FindInMap`, `!If`) | 2 | Claude: giải thích khái niệm và ra câu hỏi tự kiểm tra, tự đọc và trả lời | |
+| 08/12 | A | US-2.1 | Viết `network.yaml` theo từng phần: Parameters, VPC, IGW + Attachment, 4 Subnet, Public/Private Route Table, Outputs; chạy `cfn-lint` sạch lỗi | 3 | Claude: gợi ý code từng phần và giải thích ánh xạ từ thao tác Console sang CloudFormation, tự gõ lại và chạy cfn-lint | <mã commit> |
+| 08/12 | A | US-2.2 | Deploy `cfn-network-dev` ở us-east-1: `CREATE_COMPLETE` 14 resource, kiểm tra Outputs và Resource map, chụp ảnh, xóa stack thành công | 0.5 | Claude: hướng dẫn các bước deploy và đối chiếu kết quả, tự thực hiện | evidence/tuan-1/US-2.2_network-create-complete_us-east-1.png |
 
 ### Tổng kết tuần
 
@@ -51,9 +55,9 @@
 | SV B | | | |
 
 ### Kết quả & vướng mắc
-- **US đã xong:** US-0.1, US-0.2, US-0.3, US-0.4, US-0.5
-- **US chưa xong / chuyển sang tuần sau:** US-0.6 (chưa hỏi giảng viên)
-- **Vướng mắc & cách xử lý:**
+- **US đã xong:** US-0.1, US-0.2, US-0.3, US-0.4, US-0.5, US-1.2, US-1.3, US-2.1, US-2.2
+- **US chưa xong / chuyển sang tuần sau:** US-0.6 (chưa hỏi giảng viên), US-1.1 (nếu chưa vẽ xong sơ đồ), US-2.3 (review chéo với SV B)
+- **Vướng mắc & cách xử lý:** Chốt thêm Private Route Table riêng để cấu hình tường minh, giống cách làm trên Console (14 resource thay vì 12).
 - **Kế hoạch tuần sau:**
 
 ---

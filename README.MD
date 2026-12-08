@@ -19,3 +19,6 @@ Ví dụ bucket: nested-stacks-cfn-templates-055229077662-us-east-1
 | `Project` | `nested-stacks` |
 | `Owner` | tên người deploy |
 | `Environment` | `dev` hoặc `prod` |
+
+### Git để xem log
+git log --oneline
