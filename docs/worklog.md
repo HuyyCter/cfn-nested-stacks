@@ -52,7 +52,7 @@
 | 08/12 | B | US-0.5 | Điền worklog tuần 1 | 0.5 | Gemini: hướng dẫn cách điền | f84fe44 |
 | 08/12 | B | US-1.3 | Học YAML, khung template, các hàm nội tại (`!Ref`, `!GetAtt`, `!Sub`, `!Join`, `!Select`, `!GetAZs`, `!FindInMap`, `!If`) | 2 | Claude: giải thích khái niệm và ra câu hỏi tự kiểm tra, tự đọc và trả lời | |
 | 08/12 | B | US-3.1 | Tạo `security.yaml` gồm `WebSG`, `DbSG`, Parameters và Outputs theo yêu cầu US-3.1 | 3 | Claude: gợi ý code từng phần và giải thích ánh xạ từ thao tác Console sang CloudFormation, tự gõ lại và chạy cfn-lint | <mã commit> |
-| 08/12 | B | US-3.1 | Chạy `cfn-lint`; deploy `network-test` và `security-test` ở us-east-1 (`CREATE_COMPLETE`); kiểm tra Outputs và inbound rules; chụp ảnh | 1 | Claude: hướng dẫn lệnh deploy và cách kiểm tra, tự thực hiện | evidence/tuan-2/US-3.1_security-create-complete_us-east-1.png |
+| 08/12 | B | US-3.1 | Chạy `cfn-lint`; deploy `network-test` và `security-test` ở us-east-1 (`CREATE_COMPLETE`); kiểm tra Outputs và inbound rules; chụp ảnh | 1 | Claude: hướng dẫn lệnh deploy và cách kiểm tra, tự thực hiện | evidence/week-01/US-3.1_security-create-complete_us-east-1.png |
 
 ### Tổng kết tuần
 
