@@ -1,7 +1,3 @@
-Quyết định `security.yaml` riêng là hợp lý. Nó cũng giải quyết luôn vấn đề phụ thuộc vòng: `DbSG` tham chiếu `WebSG` ngay trong cùng một file, nên `database.yaml` và `compute.yaml` không cần biết nhau về mặt SG. Tôi đã ghi quyết định này vào hồ sơ project (US-1.2).
-
----
-
 ## 1. Tổng quan kiến trúc
 
 Có hai góc nhìn, bạn nên vẽ **cả hai** trên Draw.io (2 trang hoặc 2 sơ đồ):
@@ -84,62 +80,6 @@ Về port: tôi đang giả định **MySQL (3306)** vì ghép với Apache + PH
 3. EC2 → RDS (cổng 3306, đi trong VPC, qua kiểm soát của DbSG)
 4. Internet → RDS: **bị chặn** (không có route, không có public IP, DbSG không cho)
 
-### Mermaid, Sơ đồ A
-
-```mermaid
-flowchart TB
-    User(["Người dùng<br/>(Internet)"])
-    Admin(["Nhóm quản trị<br/>SshAllowedCidr"])
-
-    subgraph REGION["AWS Region: us-east-1 / us-west-2 (kiến trúc giống nhau)"]
-        direction TB
-        S3[("S3 Bucket Template<br/>tạo thủ công, ngoài stack")]
-        CW["CloudWatch<br/>Alarm CPU EC2"]
-
-        subgraph VPC["VPC 10.0.0.0/16"]
-            direction TB
-            IGW["Internet Gateway"]
-            PubRT["Public Route Table<br/>0.0.0.0/0 → IGW"]
-            PriRT["Private Route Table<br/>chỉ có route local"]
-
-            subgraph AZ1["Availability Zone 1"]
-                direction TB
-                subgraph PUB1["Public Subnet 1 — 10.0.1.0/24"]
-                    subgraph WSG["WebSG: 80 từ Internet, 22 từ SshAllowedCidr"]
-                        EC2["EC2 Web Server<br/>t3.micro + LabInstanceProfile<br/>Apache + PHP"]
-                    end
-                end
-                subgraph PRI1["Private Subnet 1 — 10.0.11.0/24"]
-                    subgraph DSG["DbSG: 3306 chỉ từ WebSG"]
-                        RDS[("RDS MySQL<br/>db.t3.micro")]
-                    end
-                end
-            end
-
-            subgraph AZ2["Availability Zone 2"]
-                direction TB
-                PUB2["Public Subnet 2 — 10.0.2.0/24<br/>(dự phòng)"]
-                subgraph PRI2["Private Subnet 2 — 10.0.12.0/24"]
-                    RDSSB["RDS Standby<br/>chỉ khi Environment = prod"]
-                end
-            end
-        end
-    end
-
-    User -->|"1. HTTP 80"| IGW
-    Admin -->|"2. SSH 22"| IGW
-    IGW --> PubRT
-    PubRT --- PUB1
-    PubRT --- PUB2
-    IGW --> EC2
-    EC2 -->|"3. MySQL 3306"| RDS
-    RDS -.->|"đồng bộ (prod)"| RDSSB
-    PriRT --- PRI1
-    PriRT --- PRI2
-    EC2 -.->|"metric CPU"| CW
-    S3 -.->|"TemplateURL khi deploy"| VPC
-```
-
 ---
 
 ## 3. Sơ đồ B: Quan hệ Parent → Child
@@ -158,56 +98,3 @@ Parent `main.yaml` nhận tham số từ người dùng rồi gọi 4 child theo
 Parent xuất ra: `WebURL`, `DBEndpoint`, `VpcId`.
 
 Thứ tự này **không cần `DependsOn`** vì CloudFormation tự suy ra từ `!GetAtt`. Ví dụ `DatabaseStack` dùng `!GetAtt NetworkStack.Outputs.PrivateSubnetIds` nên nó tự chờ Network xong.
-
-### Mermaid, Sơ đồ B
-
-```mermaid
-flowchart LR
-    Params(["Tham số người dùng<br/>ProjectName, Environment, Owner,<br/>TemplateBucket, InstanceType,<br/>DBUsername, DBPassword, SshAllowedCidr"])
-    S3[("S3 Bucket<br/>chứa 4 child template")]
-
-    subgraph PARENT["main.yaml — Parent Stack"]
-        direction LR
-        N["NetworkStack<br/>network.yaml<br/>VPC, 4 subnet, IGW, route table"]
-        S["SecurityStack<br/>security.yaml<br/>WebSG, DbSG"]
-        D["DatabaseStack<br/>database.yaml<br/>DB Subnet Group, RDS"]
-        C["ComputeStack<br/>compute.yaml<br/>EC2, UserData, CW Alarm"]
-    end
-
-    Out(["Outputs của Parent<br/>WebURL, DBEndpoint, VpcId"])
-
-    Params --> PARENT
-    S3 -.->|"TemplateURL"| N
-    S3 -.->|"TemplateURL"| S
-    S3 -.->|"TemplateURL"| D
-    S3 -.->|"TemplateURL"| C
-
-    N -->|"VpcId"| S
-    N -->|"PrivateSubnetIds"| D
-    N -->|"PublicSubnetIds"| C
-    S -->|"DbSecurityGroupId"| D
-    S -->|"WebSecurityGroupId"| C
-    D -->|"DBEndpoint"| C
-
-    C --> Out
-    D --> Out
-    N --> Out
-```
-
----
-
-## 4. Gợi ý khi vẽ lại trên Draw.io
-
-- Dùng bộ icon **AWS Architecture Icons** có sẵn trong Draw.io (More Shapes → AWS 19 hoặc mới nhất).
-- Vẽ lồng nhau đúng chuẩn AWS: Region → VPC → AZ → Subnet. Subnet public viền **xanh lá**, private viền **xanh dương** (màu theo chuẩn AWS).
-- Security Group vẽ bằng khung viền **cam/đỏ nét đứt** bao quanh EC2 và RDS, ghi rule ngay cạnh khung.
-- Bucket S3 và CloudWatch vẽ bên ngoài VPC.
-- Mũi tên đánh số 1→4 theo mục 2.7 và có chú thích cổng.
-- Sơ đồ B đặt trên trang thứ 2 của cùng file `architecture.drawio`, xuất cả hai ra PNG.
-
-Thứ cần bạn chốt trước khi vẽ bản cuối:
-1. Có tạo Private Route Table riêng không (tôi đề xuất có).
-2. Engine DB: MySQL hay PostgreSQL (đang giả định MySQL, vì US-0.6 chưa hỏi nên chưa chắc).
-3. Public Subnet 2 để trống dự phòng, hay bỏ hẳn? Đề bài ghi rõ 4 subnet nên tôi giữ nguyên.
-
-Sau khi bạn vẽ xong, đưa ảnh cho tôi xem thì tôi sẽ đối chiếu với kiến trúc này. Việc kế tiếp theo backlog là US-2.1, viết `network.yaml`.

@@ -37,29 +37,26 @@
 
 | Ngày | SV | US | Công việc | Giờ | AI hỗ trợ | Bằng chứng |
 |---|---|---|---|---|---|---|
-| 06/12 | A | US-0.2 | Cài AWS CLI v2 (winget/msi) và cfn-lint (uv); copy credentials Learner Lab; chạy `aws sts get-caller-identity` ra đúng Account ID | 1 | Claude: hướng dẫn các bước cài đặt và xử lý lỗi, tự thực hiện | evidence/tuan-1/US-0.2_sts-identity.png |
-| 06/12 | A | US-0.1 | Tạo repo GitHub, `.gitignore`, `README.md`, push cấu trúc thư mục, mời SV B | 1 | Claude: giải thích `.gitkeep` và nội dung `.gitignore`, tự thực hiện | b1a3795 |
-| 06/12 | A | US-0.3 | Tạo 2 bucket S3 (us-east-1, us-west-2) bằng Console, bật Block Public Access, gắn tag | 1 | Claude: hướng dẫn các bước tạo, tự thực hiện | evidence/tuan-1/US-0.3_s3-bucket-list.png |
-| 06/12 | A | US-0.4 | Thêm quy ước đặt tên và tag vào README | 0.5 | Claude: gợi ý bảng quy ước, tự chỉnh giá trị | 4fccb48 |
-| 06/12 | A | US-0.5 | Tạo và điền worklog tuần 1 | 0.5 | Claude: hướng dẫn cách điền | f84fe44 |
-| 07/12 | A | US-1.2 | Chốt tách `security.yaml` riêng để tránh phụ thuộc vòng giữa database và compute; phân tích kiến trúc, CIDR, route, Security Group | 0 | | |
+| 06/12 | A | US-0.2 | Cài AWS CLI v2 (winget/msi) và cfn-lint (uv); copy credentials Learner Lab; chạy `aws sts get-caller-identity` ra đúng Account ID | 1 | Claude: hướng dẫn các bước cài đặt và xử lý lỗi, tự thực hiện | evidence/week-01/US-0.2_sts-identity.png |
+| 06/12 | A | US-0.1 | Tạo repo GitHub, `.gitignore`, `README.md`, push cấu trúc thư mục, mời SV B | 0.5 | Claude: giải thích `.gitkeep` và nội dung `.gitignore`, tự thực hiện | b1a3795 |
+| 06/12 | A | US-0.3 | Tạo 2 bucket S3 (us-east-1, us-west-2) bằng Console, bật Block Public Access, gắn tag | 1 | Claude: hướng dẫn các bước tạo, tự thực hiện | evidence/week-01/US-0.3_s3-bucket-list.png |
+| 07/12 | A | US-1.2 | Chốt tách `security.yaml` riêng để tránh phụ thuộc vòng giữa database và compute. Phân tích architecture và vẽ diagram | 1 | | |
 | 07/12 | A | US-1.3 | Học YAML, khung template, các hàm nội tại (`!Ref`, `!GetAtt`, `!Sub`, `!Join`, `!Select`, `!GetAZs`, `!FindInMap`, `!If`) | 2 | Claude: giải thích khái niệm và ra câu hỏi tự kiểm tra, tự đọc và trả lời | |
-| 08/12 | A | US-2.1 | Viết `network.yaml` theo từng phần: Parameters, VPC, IGW + Attachment, 4 Subnet, Public/Private Route Table, Outputs; chạy `cfn-lint` sạch lỗi | 3 | Claude: gợi ý code từng phần và giải thích ánh xạ từ thao tác Console sang CloudFormation, tự gõ lại và chạy cfn-lint | <mã commit> |
-| 08/12 | A | US-2.2 | Deploy `cfn-network-dev` ở us-east-1: `CREATE_COMPLETE` 14 resource, kiểm tra Outputs và Resource map, chụp ảnh, xóa stack thành công | 0.5 | Claude: hướng dẫn các bước deploy và đối chiếu kết quả, tự thực hiện | evidence/tuan-1/US-2.2_network-create-complete_us-east-1.png |
-| 08/12 | B | US-0.2 | Cài AWS CLI v2 (winget/msi) và cfn-lint (uv); copy credentials Learner Lab; chạy `aws sts get-caller-identity` ra đúng Account ID | 0.5 | Gemini: hướng dẫn các bước cài đặt và xử lý lỗi, tự thực hiện | evidence/tuan-1/US-0.2_sts-identity.png |
-| 08/12 | B | US-0.3 | Tạo 2 bucket S3 (us-east-1, us-west-2) bằng Console, bật Block Public Access, gắn tag | 1 | Gemini: hướng dẫn các bước tạo, tự thực hiện | evidence/tuan-1/US-0.3_s3-bucket-list.png |
+| 08/12 | A | US-2.1 | Viết `network.yaml` theo từng phần: Parameters, VPC, IGW + Attachment, 4 Subnet, Public/Private Route Table, Outputs; chạy `cfn-lint` sạch lỗi | 3 | Claude: gợi ý code từng phần và giải thích ánh xạ từ thao tác Console sang CloudFormation, tự gõ lại và chạy cfn-lint | 19b1d87 |
+| 08/12 | A | US-2.2 | Deploy `cfn-network-dev` ở us-east-1: `CREATE_COMPLETE` 14 resource, kiểm tra Outputs và Resource map, chụp ảnh, xóa stack thành công | 0.5 | Claude: hướng dẫn các bước deploy và đối chiếu kết quả, tự thực hiện | evidence/week-01/US-2.2_network-create-complete_us-east-1.png |
+| 08/12 | B | US-0.2 | Cài AWS CLI v2 (winget/msi) và cfn-lint (uv); copy credentials Learner Lab; chạy `aws sts get-caller-identity` ra đúng Account ID | 0.5 | Gemini: hướng dẫn các bước cài đặt và xử lý lỗi, tự thực hiện | evidence/week-01/US-0.2_sts-identity.png |
+| 08/12 | B | US-0.3 | Tạo 2 bucket S3 (us-east-1, us-west-2) bằng Console, bật Block Public Access, gắn tag | 1 | Gemini: hướng dẫn các bước tạo, tự thực hiện | evidence/week-01/US-0.3_s3-bucket-list.png |
 | 08/12 | B | US-0.4 | Đọc quy ước đặt tên và tag vào README | 0.5 | Gemini: Tóm tắt và chỉ ý chính | 4fccb48 |
-| 08/12 | B | US-0.5 | Điền worklog tuần 1 | 0.5 | Gemini: hướng dẫn cách điền | f84fe44 |
 | 08/12 | B | US-1.3 | Học YAML, khung template, các hàm nội tại (`!Ref`, `!GetAtt`, `!Sub`, `!Join`, `!Select`, `!GetAZs`, `!FindInMap`, `!If`) | 2 | Claude: giải thích khái niệm và ra câu hỏi tự kiểm tra, tự đọc và trả lời | |
-| 08/12 | B | US-3.1 | Tạo `security.yaml` gồm `WebSG`, `DbSG`, Parameters và Outputs theo yêu cầu US-3.1 | 3 | Claude: gợi ý code từng phần và giải thích ánh xạ từ thao tác Console sang CloudFormation, tự gõ lại và chạy cfn-lint | <mã commit> |
+| 08/12 | B | US-3.1 | Tạo `security.yaml` gồm `WebSG`, `DbSG`, Parameters và Outputs theo yêu cầu US-3.1 | 3 | Claude: gợi ý code từng phần và giải thích ánh xạ từ thao tác Console sang CloudFormation, tự gõ lại và chạy cfn-lint | 5c171cc |
 | 08/12 | B | US-3.1 | Chạy `cfn-lint`; deploy `network-test` và `security-test` ở us-east-1 (`CREATE_COMPLETE`); kiểm tra Outputs và inbound rules; chụp ảnh | 1 | Claude: hướng dẫn lệnh deploy và cách kiểm tra, tự thực hiện | evidence/week-01/US-3.1_security-create-complete_us-east-1.png |
 
 ### Tổng kết tuần
 
 | Sinh viên | Vai trò | Công việc | Số giờ |
 |---|---|---|---|
-| SV A | | | |
-| SV B | | | |
+| Nguyễn Quang Huy | Network, môi trường & Git | Cài công cụ, tạo repo, tạo S3 bucket, quy ước tên/tag, worklog, chốt tách security.yaml, học CloudFormation, viết và deploy network.yaml | 9 |
+| Ngô Phúc Nguyên | Security | Cài công cụ, tạo S3 bucket, đọc quy ước, worklog, học CloudFormation, viết và deploy thử security.yaml | 8 |
 
 ### Kết quả & vướng mắc
 - **US đã xong:** US-0.1, US-0.2, US-0.3, US-0.4, US-0.5, US-1.2, US-1.3, US-2.1, US-2.2, US-3.1
