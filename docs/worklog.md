@@ -46,6 +46,13 @@
 | 07/12 | A | US-1.3 | Học YAML, khung template, các hàm nội tại (`!Ref`, `!GetAtt`, `!Sub`, `!Join`, `!Select`, `!GetAZs`, `!FindInMap`, `!If`) | 2 | Claude: giải thích khái niệm và ra câu hỏi tự kiểm tra, tự đọc và trả lời | |
 | 08/12 | A | US-2.1 | Viết `network.yaml` theo từng phần: Parameters, VPC, IGW + Attachment, 4 Subnet, Public/Private Route Table, Outputs; chạy `cfn-lint` sạch lỗi | 3 | Claude: gợi ý code từng phần và giải thích ánh xạ từ thao tác Console sang CloudFormation, tự gõ lại và chạy cfn-lint | <mã commit> |
 | 08/12 | A | US-2.2 | Deploy `cfn-network-dev` ở us-east-1: `CREATE_COMPLETE` 14 resource, kiểm tra Outputs và Resource map, chụp ảnh, xóa stack thành công | 0.5 | Claude: hướng dẫn các bước deploy và đối chiếu kết quả, tự thực hiện | evidence/tuan-1/US-2.2_network-create-complete_us-east-1.png |
+| 08/12 | B | US-0.2 | Cài AWS CLI v2 (winget/msi) và cfn-lint (uv); copy credentials Learner Lab; chạy `aws sts get-caller-identity` ra đúng Account ID | 0.5 | Gemini: hướng dẫn các bước cài đặt và xử lý lỗi, tự thực hiện | evidence/tuan-1/US-0.2_sts-identity.png |
+| 08/12 | B | US-0.3 | Tạo 2 bucket S3 (us-east-1, us-west-2) bằng Console, bật Block Public Access, gắn tag | 1 | Gemini: hướng dẫn các bước tạo, tự thực hiện | evidence/tuan-1/US-0.3_s3-bucket-list.png |
+| 08/12 | B | US-0.4 | Đọc quy ước đặt tên và tag vào README | 0.5 | Gemini: Tóm tắt và chỉ ý chính | 4fccb48 |
+| 08/12 | B | US-0.5 | Điền worklog tuần 1 | 0.5 | Gemini: hướng dẫn cách điền | f84fe44 |
+| 08/12 | B | US-1.3 | Học YAML, khung template, các hàm nội tại (`!Ref`, `!GetAtt`, `!Sub`, `!Join`, `!Select`, `!GetAZs`, `!FindInMap`, `!If`) | 2 | Claude: giải thích khái niệm và ra câu hỏi tự kiểm tra, tự đọc và trả lời | |
+| 08/12 | B | US-3.1 | Tạo `security.yaml` gồm `WebSG`, `DbSG`, Parameters và Outputs theo yêu cầu US-3.1 | 3 | Claude: gợi ý code từng phần và giải thích ánh xạ từ thao tác Console sang CloudFormation, tự gõ lại và chạy cfn-lint | <mã commit> |
+| 08/12 | B | US-3.1 | Chạy `cfn-lint`; deploy `network-test` và `security-test` ở us-east-1 (`CREATE_COMPLETE`); kiểm tra Outputs và inbound rules; chụp ảnh | 1 | Claude: hướng dẫn lệnh deploy và cách kiểm tra, tự thực hiện | evidence/week-01/US-3.1_security-create-complete_us-east-1.png |
 
 ### Tổng kết tuần
 
@@ -55,7 +62,7 @@
 | SV B | | | |
 
 ### Kết quả & vướng mắc
-- **US đã xong:** US-0.1, US-0.2, US-0.3, US-0.4, US-0.5, US-1.2, US-1.3, US-2.1, US-2.2
+- **US đã xong:** US-0.1, US-0.2, US-0.3, US-0.4, US-0.5, US-1.2, US-1.3, US-2.1, US-2.2, US-3.1
 - **US chưa xong / chuyển sang tuần sau:** US-0.6 (chưa hỏi giảng viên), US-1.1 (nếu chưa vẽ xong sơ đồ), US-2.3 (review chéo với SV B)
 - **Vướng mắc & cách xử lý:** Chốt thêm Private Route Table riêng để cấu hình tường minh, giống cách làm trên Console (14 resource thay vì 12).
 - **Kế hoạch tuần sau:**
