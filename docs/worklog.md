@@ -49,7 +49,7 @@
 | 08/12 | B | US-0.4 | Đọc quy ước đặt tên và tag vào README | 0.5 | Gemini: Tóm tắt và chỉ ý chính | 4fccb48 |
 | 08/12 | B | US-1.3 | Học YAML, khung template, các hàm nội tại (`!Ref`, `!GetAtt`, `!Sub`, `!Join`, `!Select`, `!GetAZs`, `!FindInMap`, `!If`) | 2 | Claude: giải thích khái niệm và ra câu hỏi tự kiểm tra, tự đọc và trả lời | |
 | 08/12 | B | US-3.1 | Tạo `security.yaml` gồm `WebSG`, `DbSG`, Parameters và Outputs theo yêu cầu US-3.1 | 3 | Claude: gợi ý code từng phần và giải thích ánh xạ từ thao tác Console sang CloudFormation, tự gõ lại và chạy cfn-lint | 5c171cc |
-| 08/12 | B | US-3.1 | Chạy `cfn-lint`; deploy `network-test` và `security-test` ở us-east-1 (`CREATE_COMPLETE`); kiểm tra Outputs và inbound rules; chụp ảnh | 1 | Claude: hướng dẫn lệnh deploy và cách kiểm tra, tự thực hiện | evidence/week-01/US-3.1_security-create-complete_us-east-1.png |
+| 08/12 | B | US-3.1 | Chạy `cfn-lint`, deploy `network-test` và `security-test` ở us-east-1 (`CREATE_COMPLETE`), kiểm tra Outputs và inbound rules, chụp ảnh | 1 | Claude: hướng dẫn lệnh deploy và cách kiểm tra, tự thực hiện | evidence/week-01/US-3.1_security-create-complete_us-east-1.png |
 
 ### Tổng kết tuần
 
@@ -72,7 +72,12 @@
 
 | Ngày | SV | US | Công việc | Giờ | AI hỗ trợ | Bằng chứng |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| 15/12 | A | US-5.1 | Phân tích cấu hình phần Compute theo `architecture.md` | 0.5 | | |
+| 15/12 | A | US-5.1 | Viết `compute.yaml` (Parameters, EC2, Outputs), chạy `cfn-lint` | 3 | Claude: gợi ý code từng phần và giải thích ánh xạ từ thao tác Console sang CloudFormation, tự gõ lại và chạy cfn-lint | |
+| 15/12 | A | US-5.2 | Viết UserData cài và bật Apache + PHP | 0.25 | | |
+| 15/12 | A | US-5.2 | Viết trang `index.php` lấy region + instance ID bằng IMDSv2 | 1 | Claude: viết code, giải thích, chạy thử với metadata giả lập | |
+| 15/12 | A | US-5.1 | Deploy compute.yaml ở us-east-1: CREATE_COMPLETE, kiểm tra Outputs, chụp ảnh, xóa stack thành công | 1 | Claude: hướng dẫn lệnh deploy, tự thực hiện | evidence/week-02/US-5.1_compute-create-complete_us-east-1.png, evidence/week-02/US-5.1_compute-outputs_us-east-1.png |
+| 15/12 | A | US-5.2 | Mở `WebURL`, trang hiển thị đúng region + instance ID | 0.25 | | evidence/week-02/US-5.2_web-page_us-east-1.png |
 
 ### Tổng kết tuần
 
@@ -82,7 +87,7 @@
 | SV B | | | |
 
 ### Kết quả & vướng mắc
-- **US đã xong:**
+- **US đã xong:** US-5.1, US-5.2
 - **US chưa xong / chuyển sang tuần sau:**
 - **Vướng mắc & cách xử lý:**
 - **Kế hoạch tuần sau:**
