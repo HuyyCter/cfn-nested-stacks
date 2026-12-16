@@ -1,0 +1,144 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Compute - EC2 web server in a public subnet
+
+# ==================== PARAMETERS ====================
+Parameters:
+  ProjectName:
+    Type: String
+    Default: nested-stacks
+    Description: Project name, used for resource names and the Project tag
+
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues: [dev, prod]
+    Description: Deployment environment, used for resource names and the Environment tag
+
+  Owner:
+    Type: String
+    Default: huynq
+    Description: Person who deploys the stack, used for the Owner tag
+
+  PublicSubnetIds:
+    Type: List<AWS::EC2::Subnet::Id>
+    Description: Public subnet IDs, taken from the network stack
+
+  WebSecurityGroupId:
+    Type: AWS::EC2::SecurityGroup::Id
+    Description: Web security group ID, taken from the security stack
+
+  DBEndpoint:
+    Type: String
+    Description: RDS endpoint, taken from the database stack (used in US-5.3)
+
+  # ==================== EC2 ====================
+  InstanceType:
+    Type: String
+    Default: t3.micro
+    AllowedValues: [t3.micro, t3.small, t3.medium]
+    Description: EC2 instance type
+
+  KeyName:
+    Type: AWS::EC2::KeyPair::KeyName
+    Default: vockey
+    Description: Existing key pair used for SSH
+
+  LatestAmiId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+    Description: Latest Amazon Linux 2023 AMI
+
+# ==================== RESOURCES ====================
+Resources:
+  # ==================== Web Server (EC2) ====================
+  WebServer:
+    Type: AWS::EC2::Instance
+    Properties:
+      Tags:
+        - Key: Name
+          Value: !Sub "${ProjectName}-${Environment}-web-server"
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref Owner
+        - Key: Environment
+          Value: !Ref Environment
+
+      # ==================== Application and OS Images (AMI) ====================
+      ImageId: !Ref LatestAmiId
+
+      # ==================== Instance type ====================
+      InstanceType: !Ref InstanceType
+
+      # ==================== Key pair ====================
+      KeyName: !Ref KeyName
+
+      # ==================== Network settings ====================
+      SubnetId: !Select [0, !Ref PublicSubnetIds]
+      SecurityGroupIds:
+        - !Ref WebSecurityGroupId
+
+      # ==================== Configure storage ====================
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            VolumeType: gp3
+            VolumeSize: 8
+            Encrypted: true
+            DeleteOnTermination: true
+      PropagateTagsToVolumeOnCreation: true
+
+      # ==================== Advanced details > IAM instance profile ====================
+      IamInstanceProfile: LabInstanceProfile
+
+      # ==================== Advanced details > User data ====================
+      UserData:
+        Fn::Base64: |
+          #!/bin/bash
+          set -xe
+
+          # Install web server and PHP
+          dnf install -y httpd php
+
+          # Start now and on every reboot
+          systemctl enable --now php-fpm httpd
+
+          # Create the home page
+          cat > /var/www/html/index.php << 'EOF'
+          <?php
+          $base = "http://169.254.169.254/latest";
+
+          // Step 1: request an IMDSv2 token (valid for 60 seconds)
+          $token = file_get_contents("$base/api/token", false, stream_context_create([
+              "http" => [
+                  "method" => "PUT",
+                  "header" => "X-aws-ec2-metadata-token-ttl-seconds: 60"
+              ]
+          ]));
+
+          // Step 2: use the token to read metadata
+          $context = stream_context_create([
+              "http" => ["header" => "X-aws-ec2-metadata-token: $token"]
+          ]);
+          $instanceId = file_get_contents("$base/meta-data/instance-id", false, $context);
+          $region = file_get_contents("$base/meta-data/placement/region", false, $context);
+
+          // Step 3: show the result
+          echo "<h1>Nested Stacks Web App</h1>";
+          echo "<p>Region: $region</p>";
+          echo "<p>Instance ID: $instanceId</p>";
+          EOF
+
+# ==================== OUTPUTS ====================
+Outputs:
+  InstanceId:
+    Description: ID of the web server instance
+    Value: !Ref WebServer
+
+  PublicIP:
+    Description: Public IP address of the web server
+    Value: !GetAtt WebServer.PublicIp
+
+  WebURL:
+    Description: URL of the web application
+    Value: !Sub "http://${WebServer.PublicIp}"
