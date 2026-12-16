@@ -1,0 +1,88 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Main - Parent stack that orchestrates the network, security, database and compute nested stacks
+
+# ==================== PARAMETERS ====================
+Parameters:
+  ProjectName:
+    Type: String
+    Default: nested-stacks
+    Description: Project name, used for resource names and the Project tag
+
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues: [dev, prod]
+    Description: Deployment environment, used for resource names and the Environment tag
+
+  Owner:
+    Type: String
+    Default: huynq
+    Description: Person who deploys the stack, used for the Owner tag
+
+  # ==================== Template Location ====================
+  TemplateBucket:
+    Type: String
+    AllowedPattern: '^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$'
+    ConstraintDescription: Must be a valid S3 bucket name, without the s3:// prefix
+    Description: Regional S3 bucket that holds the child templates
+
+  # ==================== Compute ====================
+  InstanceType:
+    Type: String
+    Default: t3.micro
+    AllowedValues: [t3.micro, t3.small, t3.medium]
+    Description: EC2 instance type, passed to the compute stack
+
+# ==================== RESOURCES ====================
+Resources:
+  # ==================== Network ====================
+  NetworkStack:
+    Type: AWS::CloudFormation::Stack
+    Properties:
+      TemplateURL: !Sub "https://${TemplateBucket}.s3.${AWS::Region}.amazonaws.com/network.yaml"
+      Parameters:
+        ProjectName: !Ref ProjectName
+        Environment: !Ref Environment
+        Owner: !Ref Owner
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref Owner
+        - Key: Environment
+          Value: !Ref Environment
+
+  # ==================== Compute ====================
+  ComputeStack:
+    Type: AWS::CloudFormation::Stack
+    Properties:
+      TemplateURL: !Sub "https://${TemplateBucket}.s3.${AWS::Region}.amazonaws.com/compute.yaml"
+      Parameters:
+        ProjectName: !Ref ProjectName
+        Environment: !Ref Environment
+        Owner: !Ref Owner
+        InstanceType: !Ref InstanceType
+        PublicSubnetIds: !GetAtt NetworkStack.Outputs.PublicSubnetIds
+        WebSecurityGroupId: !GetAtt SecurityStack.Outputs.WebSecurityGroupId
+        DBEndpoint: !GetAtt DatabaseStack.Outputs.DBEndpoint
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref Owner
+        - Key: Environment
+          Value: !Ref Environment
+
+# ==================== OUTPUTS ====================
+Outputs:
+  WebURL:
+    Description: URL of the web application (from the compute stack)
+    Value: !GetAtt ComputeStack.Outputs.WebURL
+
+  DBEndpoint:
+    Description: Connection address of the RDS database (from the database stack)
+    Value: !GetAtt DatabaseStack.Outputs.DBEndpoint
+
+  VpcId:
+    Description: ID of the VPC created by the network stack
+    Value: !GetAtt NetworkStack.Outputs.VpcId
