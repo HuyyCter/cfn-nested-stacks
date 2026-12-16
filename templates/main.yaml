@@ -33,6 +33,32 @@ Parameters:
     AllowedValues: [t3.micro, t3.small, t3.medium]
     Description: EC2 instance type, passed to the compute stack
 
+  # ==================== Database ====================
+  DBUsername:
+    Type: String
+    Default: admin
+    MinLength: 1
+    MaxLength: 16
+    AllowedPattern: '^[a-zA-Z][a-zA-Z0-9]*$'
+    ConstraintDescription: Must start with a letter and contain only letters and digits
+    Description: Master username of the RDS instance
+
+  DBPassword:
+    Type: String
+    NoEcho: true
+    MinLength: 8
+    MaxLength: 41
+    AllowedPattern: '^[^/"@ ]+$'
+    ConstraintDescription: 8-41 characters, must not contain / " @ or spaces
+    Description: Master password of the RDS instance
+
+  # ==================== Security ====================
+  SshAllowedCidr:
+    Type: String
+    AllowedPattern: '^(\d{1,3}\.){3}\d{1,3}/\d{1,2}$'
+    ConstraintDescription: Must be a valid CIDR block, for example 203.0.113.10/32
+    Description: CIDR block allowed to SSH into the web server
+
 # ==================== RESOURCES ====================
 Resources:
   # ==================== Network ====================
@@ -44,6 +70,46 @@ Resources:
         ProjectName: !Ref ProjectName
         Environment: !Ref Environment
         Owner: !Ref Owner
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref Owner
+        - Key: Environment
+          Value: !Ref Environment
+
+  # ==================== Security ====================
+  SecurityStack:
+    Type: AWS::CloudFormation::Stack
+    Properties:
+      TemplateURL: !Sub "https://${TemplateBucket}.s3.${AWS::Region}.amazonaws.com/security.yaml"
+      Parameters:
+        ProjectName: !Ref ProjectName
+        Environment: !Ref Environment
+        Owner: !Ref Owner
+        SshAllowedCidr: !Ref SshAllowedCidr
+        VpcId: !GetAtt NetworkStack.Outputs.VpcId
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref Owner
+        - Key: Environment
+          Value: !Ref Environment
+
+  # ==================== Database ====================
+  DatabaseStack:
+    Type: AWS::CloudFormation::Stack
+    Properties:
+      TemplateURL: !Sub "https://${TemplateBucket}.s3.${AWS::Region}.amazonaws.com/database.yaml"
+      Parameters:
+        ProjectName: !Ref ProjectName
+        Environment: !Ref Environment
+        Owner: !Ref Owner
+        DBUsername: !Ref DBUsername
+        DBPassword: !Ref DBPassword
+        PrivateSubnetIds: !GetAtt NetworkStack.Outputs.PrivateSubnetIds
+        DbSecurityGroupId: !GetAtt SecurityStack.Outputs.DbSecurityGroupId
       Tags:
         - Key: Project
           Value: !Ref ProjectName
