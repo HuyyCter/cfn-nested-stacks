@@ -78,7 +78,10 @@
 | 15/12 | A | US-5.2 | Viết trang `index.php` lấy region + instance ID bằng IMDSv2 | 1 | Claude: viết code, giải thích, chạy thử với metadata giả lập | |
 | 15/12 | A | US-5.1 | Deploy compute.yaml ở us-east-1: CREATE_COMPLETE, kiểm tra Outputs, chụp ảnh, xóa stack thành công | 1 | Claude: hướng dẫn lệnh deploy, tự thực hiện | evidence/week-02/US-5.1_compute-create-complete_us-east-1.png, evidence/week-02/US-5.1_compute-outputs_us-east-1.png |
 | 15/12 | A | US-5.2 | Mở `WebURL`, trang hiển thị đúng region + instance ID | 0.25 | | evidence/week-02/US-5.2_web-page_us-east-1.png |
-
+| 16/12 | B | US-4.1 | Viết `database.yaml`: Parameters, Mappings `EnvConfig`, Conditions `IsProd`, DB Subnet Group, RDS MySQL (`db.t3.micro`, gp3 20 GB, `PubliclyAccessible: false`), Outputs `DBEndpoint` và `DBPort`; chạy `cfn-lint` | 3 | Claude: gợi ý code từng phần và giải thích ánh xạ từ thao tác Console sang CloudFormation, tự gõ lại và chạy cfn-lint | <mã commit> |
+| 16/12 | B | US-4.2 | Cấu hình RDS xóa sạch: `DeletionPolicy` và `UpdateReplacePolicy: Delete`, `DeleteAutomatedBackups: true`, `BackupRetentionPeriod: 0`, `DeletionProtection: false` | 0.5 | Claude: gợi ý cấu hình, tự kiểm tra bằng CLI | evidence/week-02/US-4.1_rds-describe-cli_us-east-1.png |
+| 16/12 | B | US-5.1 | Deploy database.yaml ở us-east-1: CREATE_COMPLETE, kiểm tra Outputs, chụp ảnh, xóa stack thành công | 1 | Claude: hướng dẫn lệnh deploy, tự thực hiện | evidence/week-02/US-4.1_stacks-create-complete_us-east-1.png, evidence/week-02/US-4.1_database-outputs_us-east-1.png, evidence/week-02/US-4.1_rds-summary_us-east-1.png, evidence/week-02/US-4.1_rds-config_us-east-1.png, evidence/week-02/US-4.1_rds-security-group-rules_us-east-1.png, evidence/week-02/US-4.1_rds-subnet-group_us-east-1.png |
+| 16/12 | B | US-6.3 | Đọc `compute.yaml` của SV A, đối chiếu Parameters với Outputs của `security.yaml` và `database.yaml` | 0.5 | Claude: tóm tắt điểm cần đối chiếu, tự đọc | |
 ### Tổng kết tuần
 
 | Sinh viên | Vai trò | Công việc | Số giờ |

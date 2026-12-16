@@ -1,0 +1,130 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Database - DB Subnet Group and RDS MySQL in private subnets
+# ==================== PARAMETERS ====================
+Parameters:
+  ProjectName:
+    Type: String
+    Default: nested-stacks
+    Description: Project name, used for resource names and the Project tag
+
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues: [dev, prod]
+    Description: Deployment environment, selects the row in EnvConfig and the IsProd condition
+
+  Owner:
+    Type: String
+    Default: nguyennp
+    Description: Person who deploys the stack, used for the Owner tag
+
+  PrivateSubnetIds:
+    Type: List<AWS::EC2::Subnet::Id>
+    Description: Private subnet IDs (2 AZs), taken from the PrivateSubnetIds output of the network stack
+
+  DbSecurityGroupId:
+    Type: AWS::EC2::SecurityGroup::Id
+    Description: Database security group ID, taken from the DbSecurityGroupId output of the security stack
+
+  DBName:
+    Type: String
+    Default: appdb
+    MinLength: 1
+    MaxLength: 64
+    AllowedPattern: '^[a-zA-Z][a-zA-Z0-9]*$'
+    ConstraintDescription: Must start with a letter and contain only letters and digits
+    Description: Name of the initial database
+
+  DBUsername:
+    Type: String
+    Default: admin
+    MinLength: 1
+    MaxLength: 16
+    AllowedPattern: '^[a-zA-Z][a-zA-Z0-9]*$'
+    ConstraintDescription: Must start with a letter and contain only letters and digits
+    Description: Master username of the database
+
+  DBPassword:
+    Type: String
+    NoEcho: true # che gia tri tren Console va log
+    MinLength: 8
+    MaxLength: 41
+    AllowedPattern: '^[^/"@ ]*$'
+    ConstraintDescription: At least 8 characters, must not contain / " @ or spaces
+    Description: Master password of the database (do not commit it to Git)
+
+# ==================== MAPPINGS ====================
+# Bang cau hinh theo moi truong, tra bang !FindInMap
+Mappings:
+  EnvConfig:
+    dev:
+      DBClass: db.t3.micro
+    prod:
+      DBClass: db.t3.small
+
+# ==================== CONDITIONS ====================
+Conditions:
+  IsProd: !Equals [!Ref Environment, prod]
+
+# ==================== RESOURCES ====================
+Resources:
+  # ==================== DB Subnet Group ====================
+  # RDS yeu cau subnet group co it nhat 2 AZ
+  DBSubnetGroup:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: Private subnets for the RDS instance
+      SubnetIds: !Ref PrivateSubnetIds
+      Tags:
+        - Key: Name
+          Value: !Sub "${ProjectName}-${Environment}-db-subnet-group"
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref Owner
+        - Key: Environment
+          Value: !Ref Environment
+
+  # ==================== RDS instance ====================
+  DBInstance:
+    Type: AWS::RDS::DBInstance
+    # Xoa stack la xoa han RDS, khong tao snapshot (US-4.2)
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      Engine: mysql
+      DBInstanceClass: !FindInMap [EnvConfig, !Ref Environment, DBClass] # dev: db.t3.micro, prod: db.t3.small
+      MultiAZ: !If [IsProd, true, false] # chi bat Multi-AZ o prod de tiet kiem chi phi
+      StorageType: gp3
+      AllocatedStorage: "20"
+      DBName: !Ref DBName
+      MasterUsername: !Ref DBUsername
+      MasterUserPassword: !Ref DBPassword
+      DBSubnetGroupName: !Ref DBSubnetGroup
+      VPCSecurityGroups:
+        - !Ref DbSecurityGroupId # chi web server vao duoc (DbSG)
+      PubliclyAccessible: false # DB nam private, khong co IP cong khai
+      # --- Cau hinh de xoa sach (US-4.2) ---
+      DeletionProtection: false
+      DeleteAutomatedBackups: true
+      BackupRetentionPeriod: 0
+      Tags:
+        - Key: Name
+          Value: !Sub "${ProjectName}-${Environment}-db"
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref Owner
+        - Key: Environment
+          Value: !Ref Environment
+
+# ==================== OUTPUTS ====================
+# compute.yaml nhan DBEndpoint, parent xuat ra ngoai
+Outputs:
+  DBEndpoint:
+    Description: Connection address of the database
+    Value: !GetAtt DBInstance.Endpoint.Address
+
+  DBPort:
+    Description: Port of the database
+    Value: !GetAtt DBInstance.Endpoint.Port
