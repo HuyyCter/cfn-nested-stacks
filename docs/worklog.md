@@ -72,28 +72,34 @@
 
 | Ngày | SV | US | Công việc | Giờ | AI hỗ trợ | Bằng chứng |
 |---|---|---|---|---|---|---|
-| 15/12 | A | US-5.1 | Phân tích cấu hình phần Compute theo `architecture.md` | 0.5 | | |
-| 15/12 | A | US-5.1 | Viết `compute.yaml` (Parameters, EC2, Outputs), chạy `cfn-lint` | 3 | Claude: gợi ý code từng phần và giải thích ánh xạ từ thao tác Console sang CloudFormation, tự gõ lại và chạy cfn-lint | |
-| 15/12 | A | US-5.2 | Viết UserData cài và bật Apache + PHP | 0.25 | | |
-| 15/12 | A | US-5.2 | Viết trang `index.php` lấy region + instance ID bằng IMDSv2 | 1 | Claude: viết code, giải thích, chạy thử với metadata giả lập | |
-| 15/12 | A | US-5.1 | Deploy compute.yaml ở us-east-1: CREATE_COMPLETE, kiểm tra Outputs, chụp ảnh, xóa stack thành công | 1 | Claude: hướng dẫn lệnh deploy, tự thực hiện | evidence/week-02/US-5.1_compute-create-complete_us-east-1.png, evidence/week-02/US-5.1_compute-outputs_us-east-1.png |
-| 15/12 | A | US-5.2 | Mở `WebURL`, trang hiển thị đúng region + instance ID | 0.25 | | evidence/week-02/US-5.2_web-page_us-east-1.png |
-| 16/12 | B | US-4.1 | Viết `database.yaml`: Parameters, Mappings `EnvConfig`, Conditions `IsProd`, DB Subnet Group, RDS MySQL (`db.t3.micro`, gp3 20 GB, `PubliclyAccessible: false`), Outputs `DBEndpoint` và `DBPort`; chạy `cfn-lint` | 3 | Claude: gợi ý code từng phần và giải thích ánh xạ từ thao tác Console sang CloudFormation, tự gõ lại và chạy cfn-lint | <mã commit> |
-| 16/12 | B | US-4.2 | Cấu hình RDS xóa sạch: `DeletionPolicy` và `UpdateReplacePolicy: Delete`, `DeleteAutomatedBackups: true`, `BackupRetentionPeriod: 0`, `DeletionProtection: false` | 0.5 | Claude: gợi ý cấu hình, tự kiểm tra bằng CLI | evidence/week-02/US-4.1_rds-describe-cli_us-east-1.png |
-| 16/12 | B | US-5.1 | Deploy database.yaml ở us-east-1: CREATE_COMPLETE, kiểm tra Outputs, chụp ảnh, xóa stack thành công | 1 | Claude: hướng dẫn lệnh deploy, tự thực hiện | evidence/week-02/US-4.1_stacks-create-complete_us-east-1.png, evidence/week-02/US-4.1_database-outputs_us-east-1.png, evidence/week-02/US-4.1_rds-summary_us-east-1.png, evidence/week-02/US-4.1_rds-config_us-east-1.png, evidence/week-02/US-4.1_rds-security-group-rules_us-east-1.png, evidence/week-02/US-4.1_rds-subnet-group_us-east-1.png |
-| 16/12 | B | US-6.3 | Đọc `compute.yaml` của SV A, đối chiếu Parameters với Outputs của `security.yaml` và `database.yaml` | 0.5 | Claude: tóm tắt điểm cần đối chiếu, tự đọc | |
+| 15/12 | A | US-5.1 | Viết `compute.yaml` (Parameters, EC2, Outputs), chạy `cfn-lint` | 4 | Claude: gợi ý code từng phần và giải thích ánh xạ từ thao tác Console sang CloudFormation, tự gõ lại và chạy cfn-lint | d95ed31 |
+| 15/12 | A | US-5.2 | Viết UserData cài và bật Apache + PHP. Viết trang `index.php` lấy region + instance ID bằng IMDSv2 | 2 | Claude: gợi ý code, giải thích | d95ed31 |
+| 15/12 | A | US-5.1 | Deploy `compute.yaml` ở us-east-1: `CREATE_COMPLETE`, kiểm tra Outputs, chụp ảnh, xóa stack thành công | 1 | Claude: hướng dẫn lệnh deploy, tự thực hiện | US-5.1_compute-create-complete_us-east-1.png<br>US-5.1_compute-outputs_us-east-1.png<br>US-5.1_compute-ec2-instance.png |
+| 15/12 | A | US-5.2 | Mở `WebURL`, trang hiển thị đúng region + instance ID | 0 | | US-5.2_web-page_us-east-1.png |
+| 16/12 | B | US-4.1 | Viết `database.yaml`: Parameters, Mappings `EnvConfig`, Conditions `IsProd`, DB Subnet Group, RDS MySQL (`db.t3.micro`, gp3 20 GB, `PubliclyAccessible: false`), Outputs `DBEndpoint` và `DBPort`; chạy `cfn-lint` | 4 | Claude: gợi ý code từng phần và giải thích ánh xạ từ thao tác Console sang CloudFormation, tự gõ lại và chạy cfn-lint | de7dc08 |
+| 16/12 | B | US-4.2 | Cấu hình RDS xóa sạch: `DeletionPolicy` và `UpdateReplacePolicy: Delete`, `DeleteAutomatedBackups: true`, `BackupRetentionPeriod: 0`, `DeletionProtection: false` | 1.5 | Claude: gợi ý cấu hình, tự kiểm tra bằng CLI | US-4.1_rds-describe-cli_us-east-1.png<br>US-4.2_rds-no-snapshot-manual_us-east-1.png<br>US-4.2_rds-no-snapshot-system_us-east-1.png |
+| 16/12 | B | US-4.1 | Deploy `database.yaml` ở us-east-1: `CREATE_COMPLETE`, kiểm tra Outputs, chụp ảnh, xóa stack thành công | 1 | Claude: hướng dẫn lệnh deploy, tự thực hiện | US-4.1_stacks-create-complete_us-east-1.png<br>US-4.1_database-outputs_us-east-1.png<br>US-4.1_rds-summary_us-east-1.png<br>US-4.1_rds-config_us-east-1.png<br>US-4.1_rds-security-group-rules_us-east-1.png<br>US-4.1_rds-subnet-group_us-east-1.png |
+| 16/12 | B | US-6.3 | Đọc `compute.yaml` của SV A, đối chiếu Parameters với Outputs của `security.yaml` và `database.yaml` | 1 | Claude: tóm tắt điểm cần đối chiếu, tự đọc | |
+| 16/12 | A | US-6.1 | Viết phần đầu `main.yaml`: Viết Header và `NetworkStack` và `ComputeStack`, Outputs `VpcId`; đối chiếu tên Parameters/Outputs với `network.yaml` và `compute.yaml`; chạy `cfn-lint` | 1 | Claude: phân tích cấu trúc, gợi ý code từng phần và giải thích, tự gõ lại và chạy cfn-lint | 9cc0828 |
+| 16/12 | B | US-6.1 | Bổ sung vào `main.yaml`: `SecurityStack` và `DatabaseStack`; đối chiếu `DBUsername`, `DBPassword`, `Owner` giữa main và `database.yaml`, `security.yaml`; chạy `cfn-lint` | 0.5 | Claude: gợi ý code, giải thích thứ tự tạo suy ra từ `!GetAtt`, tự gõ lại và chạy cfn-lint | 646e325 |
+| 17/12 | A | US-6.3 | Đọc `database.yaml` của SV B, đối chiếu Parameters/Outputs với `DatabaseStack` trong `main.yaml` và với `compute.yaml` (`DBEndpoint`); giải thích lại Mappings `EnvConfig`, Condition `IsProd`, `DeletionPolicy` | 0.5 | Claude: tóm tắt điểm cần đối chiếu, tự đọc | |
+| 17/12 | A | US-6.2 | Upload 4 child template lên bucket us-east-1; deploy `main.yaml` qua nested stack: parent + 4 child `CREATE_COMPLETE` | 0 | | US-6.2_s3-templates-uploaded_us-east-1.png<br>US-6.2_stack-list-nested-complete_us-east-1.png<br>US-6.2_parent-outputs_us-east-1.png |
+
 ### Tổng kết tuần
 
 | Sinh viên | Vai trò | Công việc | Số giờ |
 |---|---|---|---|
-| SV A | | | |
-| SV B | | | |
+| Nguyễn Quang Huy | Compute, Parent stack | Viết và deploy `compute.yaml` (EC2, UserData); viết `main.yaml` phần Parameters, `NetworkStack`, `ComputeStack`, Outputs; deploy toàn bộ qua nested stack; review chéo `database.yaml` | __ |
+| Ngô Phúc Nguyên | Database, Security (trong parent) | Viết và deploy `database.yaml` (Mappings, Conditions, RDS xóa sạch); bổ sung `SecurityStack`, `DatabaseStack` vào `main.yaml`; review chéo `compute.yaml` | __ |
 
 ### Kết quả & vướng mắc
-- **US đã xong:** US-5.1, US-5.2
-- **US chưa xong / chuyển sang tuần sau:**
+- **US đã xong:** US-4.1, US-4.2, US-5.1, US-5.2, US-6.1, US-6.2
+- **US chưa xong / chuyển sang tuần sau:** US-5.3 (UserData chưa dùng `DBEndpoint`); chuyển tiếp từ tuần 1 nếu còn: US-0.6, US-1.1, US-2.3
 - **Vướng mắc & cách xử lý:**
-- **Kế hoạch tuần sau:**
+  - Tạo stack trên Console hiện 2 ô capabilities (`CAPABILITY_AUTO_EXPAND`) dù template không có IAM: nested stack khiến CloudFormation chưa biết nội dung child nên hỏi trước. Tick cả 2 ô; khi dùng CLI phải thêm `--capabilities CAPABILITY_AUTO_EXPAND`.
+  - Tag `Owner` lệch: `security.yaml` và `database.yaml` default `nguyennp`, còn `network.yaml` và `compute.yaml` default `huynq`. Xử lý: main nhận `Owner` một lần và truyền xuống cả 4 child.
+  - `cfn-lint` còn 2 warning, 0 lỗi: W2001 `DBEndpoint` chưa dùng trong `compute.yaml` (tự hết ở US-5.3); W1011 khuyên dùng dynamic reference cho `DBPassword` (đang dùng `NoEcho`, chưa kiểm tra Learner Lab có cho Secrets Manager không, dự kiến xử lý ở tuần 3).
+- **Kế hoạch tuần sau:** US-5.3 (web app đọc/ghi RDS), US-5.4, US-7.1 (CloudWatch Alarm), US-8.1/8.2 (scripts), US-9.1 (deploy `us-west-2`), US-10.1/10.2 (change set, drift); cân nhắc đổi `DBPassword` sang Secrets Manager/SSM.
 
 ---
 
