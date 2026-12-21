@@ -1,5 +1,6 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: Database - DB Subnet Group and RDS MySQL in private subnets
+
 # ==================== PARAMETERS ====================
 Parameters:
   ProjectName:
@@ -52,6 +53,19 @@ Parameters:
     AllowedPattern: '^[^/"@ ]*$'
     ConstraintDescription: At least 8 characters, must not contain / " @ or spaces
     Description: Master password of the database (do not commit it to Git)
+
+  CpuAlarmThreshold:
+    Type: Number
+    Default: 80
+    MinValue: 1
+    MaxValue: 100
+    Description: CPU utilization (percent) above which the RDS CPU alarm fires
+
+  FreeStorageAlarmBytes:
+    Type: Number
+    Default: 2147483648
+    MinValue: 0
+    Description: Free storage (bytes) below which the RDS storage alarm fires (default 2 GiB of 20 GiB)
 
 # ==================== MAPPINGS ====================
 # Bang cau hinh theo moi truong, tra bang !FindInMap
@@ -111,6 +125,59 @@ Resources:
       Tags:
         - Key: Name
           Value: !Sub "${ProjectName}-${Environment}-db"
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref Owner
+        - Key: Environment
+          Value: !Ref Environment
+
+  # ==================== CloudWatch Alarms (US-7.2) ====================
+  # Alarm CPU: tao o moi moi truong de kiem tra duoc ngay ca khi chi chay dev.
+  # Khong co AlarmActions (chua co SNS), nen alarm chi doi trang thai tren Console.
+  RdsCpuAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub "${ProjectName}-${Environment}-rds-cpu-high"
+      AlarmDescription: RDS CPU utilization is above the threshold
+      Namespace: AWS/RDS
+      MetricName: CPUUtilization
+      Dimensions:
+        - Name: DBInstanceIdentifier
+          Value: !Ref DBInstance # Ref cua DBInstance tra ve ten instance
+      Statistic: Average
+      Period: 300
+      EvaluationPeriods: 2
+      Threshold: !Ref CpuAlarmThreshold
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching # thieu du lieu khong tinh la vi pham
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref Owner
+        - Key: Environment
+          Value: !Ref Environment
+
+  # Alarm dung luong trong: chi tao o prod (Condition IsProd)
+  RdsFreeStorageAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Condition: IsProd
+    Properties:
+      AlarmName: !Sub "${ProjectName}-${Environment}-rds-free-storage-low"
+      AlarmDescription: RDS free storage space is below the threshold
+      Namespace: AWS/RDS
+      MetricName: FreeStorageSpace
+      Dimensions:
+        - Name: DBInstanceIdentifier
+          Value: !Ref DBInstance
+      Statistic: Average
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: !Ref FreeStorageAlarmBytes
+      ComparisonOperator: LessThanThreshold
+      TreatMissingData: notBreaching
+      Tags:
         - Key: Project
           Value: !Ref ProjectName
         - Key: Owner

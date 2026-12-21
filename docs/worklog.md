@@ -109,7 +109,9 @@
 
 | Ngày | SV | US | Công việc | Giờ | AI hỗ trợ | Bằng chứng |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| 21/12 | B | US-7.2 | Thêm CloudWatch Alarm cho RDS vào `database.yaml`: `RdsCpuAlarm` (`CPUUtilization`, tạo ở mọi môi trường) và `RdsFreeStorageAlarm` (`FreeStorageSpace`, chỉ tạo khi `IsProd`); thêm parameter `CpuAlarmThreshold` và `FreeStorageAlarmBytes`; chạy `cfn-lint` | 1.5 | Claude:  gợi ý code từng phần và giải thích ánh xạ từ thao tác Console sang CloudFormation, tự gõ lại và chạy cfn-lint | <mã commit> |
+| 21/12 | B | US-7.2 | Deploy `network-test`, `security-test`, `database-test` ở us-east-1: CREATE_COMPLETE; kiểm tra alarm `nested-stacks-dev-rds-cpu-high` (`AWS/RDS`, `CPUUtilization`, ngưỡng 80, trạng thái OK) trên Console và bằng CLI; chụp ảnh | 0.5 | Claude: hướng dẫn lệnh deploy và cách kiểm tra, tự thực hiện | evidence/week-03/US-7.2_stacks-create-complete_us-east-1.png, evidence/week-03/US-7.2_rds-alarm_us-east-1.png, evidence/week-03/US-7.2_rds-alarm-detail_us-east-1.png, evidence/week-03/US-7.2_rds-alarm-cli_us-east-1.png, evidence/week-03/US-7.2_database-resources_us-east-1.png |
+
 
 ### Tổng kết tuần
 
@@ -119,7 +121,7 @@
 | SV B | | | |
 
 ### Kết quả & vướng mắc
-- **US đã xong:**
+- **US đã xong:** US-7.2
 - **US chưa xong / chuyển sang tuần sau:**
 - **Vướng mắc & cách xử lý:**
 - **Kế hoạch tuần sau:**
