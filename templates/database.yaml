@@ -50,8 +50,8 @@ Parameters:
     NoEcho: true # che gia tri tren Console va log
     MinLength: 8
     MaxLength: 41
-    AllowedPattern: '^[^/"@ ]*$'
-    ConstraintDescription: At least 8 characters, must not contain / " @ or spaces
+    AllowedPattern: '^[a-zA-Z0-9]+$'
+    ConstraintDescription: 8-41 characters, letters and digits only
     Description: Master password of the database (do not commit it to Git)
 
   CpuAlarmThreshold:

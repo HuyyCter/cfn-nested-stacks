@@ -31,6 +31,31 @@ Parameters:
     Type: String
     Description: RDS endpoint, taken from the database stack (used in US-5.3)
 
+  DBName:
+    Type: String
+    MinLength: 1
+    MaxLength: 64
+    AllowedPattern: '^[a-zA-Z][a-zA-Z0-9]*$'
+    ConstraintDescription: Must start with a letter and contain only letters and digits
+    Description: Name of the database the web app connects to, passed from the parent so it always matches the database stack
+
+  DBUsername:
+    Type: String
+    MinLength: 1
+    MaxLength: 16
+    AllowedPattern: '^[a-zA-Z][a-zA-Z0-9]*$'
+    ConstraintDescription: Must start with a letter and contain only letters and digits
+    Description: Username the web app uses to log in to the database
+
+  DBPassword:
+    Type: String
+    NoEcho: true
+    MinLength: 8
+    MaxLength: 41
+    AllowedPattern: '^[a-zA-Z0-9]+$'
+    ConstraintDescription: 8-41 characters, letters and digits only
+    Description: Password the web app uses to log in to the database
+
   # ==================== EC2 ====================
   InstanceType:
     Type: String
@@ -93,15 +118,29 @@ Resources:
 
       # ==================== Advanced details > User data ====================
       UserData:
-        Fn::Base64: |
+        Fn::Base64: !Sub |
           #!/bin/bash
           set -xe
 
-          # Install web server and PHP
-          dnf install -y httpd php
+          # Install web server, PHP, the PHP MySQL driver and the MySQL client
+          dnf install -y httpd php php-mysqli mariadb105
 
           # Start now and on every reboot
           systemctl enable --now php-fpm httpd
+
+          # Save the database connection settings outside the web folder
+          mkdir -p /etc/webapp
+          cat > /etc/webapp/db.php << 'EOF'
+          <?php
+          return [
+              'host' => '${DBEndpoint}',
+              'name' => '${DBName}',
+              'user' => '${DBUsername}',
+              'pass' => '${DBPassword}',
+          ];
+          EOF
+          chown root:apache /etc/webapp/db.php
+          chmod 640 /etc/webapp/db.php
 
           # Create the home page
           cat > /var/www/html/index.php << 'EOF'
@@ -123,10 +162,42 @@ Resources:
           $instanceId = file_get_contents("$base/meta-data/instance-id", false, $context);
           $region = file_get_contents("$base/meta-data/placement/region", false, $context);
 
-          // Step 3: show the result
+          // Step 3: show region and instance ID
           echo "<h1>Nested Stacks Web App</h1>";
           echo "<p>Region: $region</p>";
           echo "<p>Instance ID: $instanceId</p>";
+
+          // Step 4: connect to the database (settings come from /etc/webapp/db.php)
+          $cfg = require "/etc/webapp/db.php";
+          mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+          try {
+              $db = mysqli_init();
+              $db->options(MYSQLI_OPT_CONNECT_TIMEOUT, 5);
+              $db->real_connect($cfg["host"], $cfg["user"], $cfg["pass"], $cfg["name"]);
+
+              // Step 5: create the table if it does not exist yet
+              $db->query("CREATE TABLE IF NOT EXISTS visits (
+                  id INT AUTO_INCREMENT PRIMARY KEY,
+                  visited_at DATETIME NOT NULL,
+                  instance_id VARCHAR(32) NOT NULL
+              )");
+
+              // Step 6: write one record for this visit
+              $stmt = $db->prepare("INSERT INTO visits (visited_at, instance_id) VALUES (NOW(), ?)");
+              $stmt->bind_param("s", $instanceId);
+              $stmt->execute();
+
+              // Step 7: read and show the 10 latest visits
+              $rows = $db->query("SELECT id, visited_at, instance_id FROM visits ORDER BY id DESC LIMIT 10");
+              echo "<h2>Latest 10 visits (UTC)</h2>";
+              echo "<table border='1' cellpadding='6'><tr><th>ID</th><th>Time</th><th>Instance</th></tr>";
+              foreach ($rows as $row) {
+                  echo "<tr><td>" . $row["id"] . "</td><td>" . $row["visited_at"] . "</td><td>" . htmlspecialchars($row["instance_id"]) . "</td></tr>";
+              }
+              echo "</table>";
+          } catch (mysqli_sql_exception $e) {
+              echo "<p>Database error: " . htmlspecialchars($e->getMessage()) . "</p>";
+          }
           EOF
 
 # ==================== OUTPUTS ====================
