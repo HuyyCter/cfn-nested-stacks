@@ -73,6 +73,19 @@ Parameters:
     Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
     Description: Latest Amazon Linux 2023 AMI
 
+  CpuAlarmThreshold:
+    Type: Number
+    Default: 70
+    MinValue: 1
+    MaxValue: 100
+    Description: CPU utilization (percent) above which the EC2 CPU alarm fires
+
+  CpuAlarmPeriod:
+    Type: Number
+    Default: 300
+    AllowedValues: [300, 600, 900]
+    Description: Length of one evaluation period in seconds (EC2 basic monitoring sends data every 300s)
+
 # ==================== RESOURCES ====================
 Resources:
   # ==================== Web Server (EC2) ====================
@@ -199,6 +212,31 @@ Resources:
               echo "<p>Database error: " . htmlspecialchars($e->getMessage()) . "</p>";
           }
           EOF
+
+  # ==================== EC2 Alarm ====================
+  WebServerCpuAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub "${ProjectName}-${Environment}-ec2-cpu-high"
+      AlarmDescription: EC2 CPU utilization is above the threshold
+      Namespace: AWS/EC2
+      MetricName: CPUUtilization
+      Dimensions:
+        - Name: InstanceId
+          Value: !Ref WebServer
+      Statistic: Average
+      Period: !Ref CpuAlarmPeriod
+      EvaluationPeriods: 2
+      Threshold: !Ref CpuAlarmThreshold
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref Owner
+        - Key: Environment
+          Value: !Ref Environment
 
 # ==================== OUTPUTS ====================
 Outputs:
