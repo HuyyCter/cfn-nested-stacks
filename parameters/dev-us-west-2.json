@@ -9,7 +9,7 @@
   },
   {
     "ParameterKey": "Owner",
-    "ParameterValue": "nguyennp"
+    "ParameterValue": "huynq"
   },
   {
     "ParameterKey": "InstanceType",
@@ -21,6 +21,6 @@
   },
   {
     "ParameterKey": "SshAllowedCidr",
-    "ParameterValue": "0.0.0.0/0"
+    "ParameterValue": "116.111.184.191/32"
   }
 ]
