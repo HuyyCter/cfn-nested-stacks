@@ -120,6 +120,13 @@
 | 22/12 | A | US-5.4 | Kiểm tra và chụp inbound rule của `WebSG` (SSH chỉ từ IP nhóm `/32`) và `DbSG` (cổng 3306 chỉ từ `WebSG`) | 0.25 | | evidence/week-03/US-5.4_web-sg-inbound_us-east-1.png, evidence/week-03/US-5.4_db-sg-inbound_us-east-1.png |
 | 23/12 | A | US-7.1 | Thêm CloudWatch Alarm cho EC2 vào `compute.yaml` | 1.5 | Claude: gợi ý code từng phần và giải thích ánh xạ từ Console sang CloudFormation, tự gõ lại  | <mã commit> |
 | 23/12 | A | US-7.1 | Deploy `cfn-nested-dev` ở us-east-1, chụp ảnh alarm `nested-stacks-dev-ec2-cpu-high` (ngưỡng 70, trạng thái OK) | 0.5 | | evidence/week-03/US-7.1_compute-resources_us-east-1.png, evidence/week-03/US-7.1_ec2-alarm_us-east-1.png, evidence/week-03/US-7.1_ec2-alarm-cli_us-east-1.png, evidence/week-03/US-7.1_ec2-alarm-detail_us-east-1.png |
+| 23/12 | B | US-8.1 | Đọc, đối chiếu với AC và chép `scripts/upload-templates.sh` vào repo | 0.5 | Claude: viết script và comment; tự đọc, đối chiếu | <mã commit> |
+| 23/12 | B | US-8.1 | Chạy thử trên Learner Lab, gỡ 3 lỗi (không tìm thấy `cfn-lint`, tham số `--ignore-checks` nuốt đường dẫn file, ký tự CR trong Account ID); upload 5 template lên 2 bucket, kiểm tra bằng `aws s3 ls` | 0.5 | Claude: giải thích lỗi và sửa script, tự chạy và kiểm tra kết quả | evidence/week-03/US-8.1_upload-templates_us-east-1.png, evidence/week-03/US-8.1_upload-templates_us-west-2.png |
+| 24/12 | B | US-8.2 | Viết `scripts/deploy.sh`, nhận password qua biến môi trường `DB_PASSWORD`, gắn tag `Project` + `Owner`, chờ `CREATE_COMPLETE`, in bảng Outputs; xóa file merged chứa password khi kết thúc | 1 | Claude: gợi ý code từng phần và giải thích, tự gõ lại | <mã commit> |
+| 24/12 | B | US-8.2 | Viết `scripts/delete.sh`: xóa stack, chờ `DELETE_COMPLETE`, kiểm tra không còn RDS snapshot | 1 | Claude: gợi ý code từng phần và giải thích, tự gõ lại | <mã commit> |
+| 24/12 | B | US-8.2 | Tạo `parameters/dev-us-east-1.json`, đối chiếu 6 parameter với `main.yaml` (kiểu, giá trị hợp lệ, parameter bắt buộc), thêm `.gitignore` cho file chứa password | 1 | Claude: viết parameters và comment; tự đọc, đối chiếu và chép vào repo | <mã commit> |
+| 24/12 | B | US-8.2 | Debug khi chạy thử `deploy.sh` và `delete.sh` trên Learner Lab (bash trên Windows, pager của AWS CLI, lỗi parameter) | 1 |  | |
+| 24/12 | B | US-8.2 | Deploy parent `nested-stacks-dev` ở us-east-1: parent và 4 nested stack `CREATE_COMPLETE`, kiểm tra Outputs, mở `WebURL` thấy region, instance ID và dữ liệu từ RDS, chụp ảnh | 1 | Claude: hướng dẫn lệnh deploy và cách chụp bằng chứng, tự thực hiện | evidence/week-03/US-8.2_deploy_us-east-1.png, evidence/week-03/US-8.2_stacks-create-complete_us-east-1.png, evidence/week-03/US-8.2_weburl_us-east-1.png |
 
 ### Tổng kết tuần
 
