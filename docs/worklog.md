@@ -118,7 +118,8 @@
 | 22/12 | A | US-5.3 | Deploy `cfn-nested-dev` ở us-east-1 qua Console bằng `main.yaml`: `CREATE_COMPLETE`, mở `WebURL` thấy region, instance ID và bảng lượt truy cập từ RDS | 0.5 | | evidence/week-03/US-5.3_web-page-db_us-east-1.png |
 | 22/12 | A | US-5.3 | Chứng minh DB nằm private: `Test-NetConnection` từ máy cá nhân thất bại, truy vấn `SELECT COUNT(*)` từ EC2 qua Session Manager thành công | 0.25 | Claude: hướng dẫn cách kiểm tra, tự thực hiện | evidence/week-03/US-5.3_db-not-reachable_us-east-1.png, evidence/week-03/US-5.3_rds-not-public_us-east-1.png, evidence/week-03/US-5.3_db-query-from-ec2_us-east-1.png |
 | 22/12 | A | US-5.4 | Kiểm tra và chụp inbound rule của `WebSG` (SSH chỉ từ IP nhóm `/32`) và `DbSG` (cổng 3306 chỉ từ `WebSG`) | 0.25 | | evidence/week-03/US-5.4_web-sg-inbound_us-east-1.png, evidence/week-03/US-5.4_db-sg-inbound_us-east-1.png |
-
+| 23/12 | A | US-7.1 | Thêm CloudWatch Alarm cho EC2 vào `compute.yaml` | 1.5 | Claude: gợi ý code từng phần và giải thích ánh xạ từ Console sang CloudFormation, tự gõ lại  | <mã commit> |
+| 23/12 | A | US-7.1 | Deploy `cfn-nested-dev` ở us-east-1, chụp ảnh alarm `nested-stacks-dev-ec2-cpu-high` (ngưỡng 70, trạng thái OK) | 0.5 | | evidence/week-03/US-7.1_compute-resources_us-east-1.png, evidence/week-03/US-7.1_ec2-alarm_us-east-1.png, evidence/week-03/US-7.1_ec2-alarm-cli_us-east-1.png, evidence/week-03/US-7.1_ec2-alarm-detail_us-east-1.png |
 
 ### Tổng kết tuần
 
