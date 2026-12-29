@@ -164,7 +164,7 @@ Thứ tự tạo stack suy ra từ các `!GetAtt`: `network` → `security` → 
  
 ## 8. Checklist đối chiếu (rà ở tuần 4)
  
-- [ ] Liệt kê tên parameter thật của từng template, so với bảng ở trên, không thiếu không thừa:
+- [x] Liệt kê tên parameter thật của từng template, so với bảng ở trên, không thiếu không thừa:
   ```bash
   cfn-lint templates/*.yaml   # đảm bảo template hợp lệ trước
   for f in templates/*.yaml; do echo "== $f"; \
