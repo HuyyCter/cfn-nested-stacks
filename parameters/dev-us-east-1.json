@@ -21,6 +21,6 @@
   },
   {
     "ParameterKey": "SshAllowedCidr",
-    "ParameterValue": "116.111.184.191/32"
+    "ParameterValue": "116.111.185.59/32"
   }
 ]
