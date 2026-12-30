@@ -149,7 +149,9 @@
 
 | Ngày | SV | US | Công việc | Giờ | AI hỗ trợ | Bằng chứng |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| 28/12 | B | US-11.1 | Đọc 5 template (`network`, `security`, `database`, `compute`, `main`), viết `docs/parameters.md` gồm 46 parameter: kiểu, default, allowed, ý nghĩa, nguồn (người dùng / parent / default), bảng luồng truyền parameter và mục lưu ý khi vấn đáp | 2 |  | `docs/parameters.md` |
+| 29/12 | B | US-11.1 | Chạy script đối chiếu trên repo thật (46 parameter, 0 lỗi), tick checklist mục 8, commit, push nhánh `feature/US-11.1-parameters-doc`, mở Pull Request cho SV A review.  | 2 |  | Pull Request US-11.1 |
+| 29/12 – 30/12 | B | US-11.2 | Lấy số liệu chi phí từ Console home và Cost and usage (tháng 12: US$0.05, RDS US$0.04), điền `docs/cost-report.md`: nhật ký Used từng buổi, quyết định tiết kiệm, sự cố, tổng hợp cột SV A từ ảnh nhóm trưởng cung cấp | 0.5 |  | `evidence/week-04/US-11.2_cost-and-usage_us-east-1-A.png`, `evidence/week-04/US-11.2_cost-and-usage_us-east-1-B.png` |
 
 ### Tổng kết tuần
 
