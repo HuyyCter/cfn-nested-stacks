@@ -2,8 +2,6 @@
  
 > **Mục đích:** mô tả **mọi** parameter của mọi template, để người deploy biết cần truyền giá trị gì và giảng viên kiểm tra được deliverable D5.
 >
-> **Cách cập nhật:** viết xong (hoặc sửa) template nào thì cập nhật ngay bảng của template đó. Không để dồn đến tuần 4.
->
 > **Trạng thái:** đã đối chiếu với template thật ngày 28/12/2026 (46 parameter trong 5 template). **Template là nguồn sự thật, file này phải khớp với template.**
  
 ---
@@ -28,7 +26,7 @@ Ký hiệu pattern dùng trong các bảng:
  
 ## Cách nhập giá trị khi deploy
  
-Người dùng chỉ làm việc với `main.yaml`. Các child template luôn được `main.yaml` truyền giá trị xuống.
+Người dùng chỉ làm việc với `main.yaml`. Các child template nhận giá trị từ `main.yaml` hoặc dùng `Default`.
  
 | Giá trị | Nhập ở đâu |
 |---|---|
@@ -132,7 +130,7 @@ Người dùng chỉ làm việc với `main.yaml`. Các child template luôn đ
  
 ## 6. Luồng truyền parameter qua nested stack
  
-Bảng này cho thấy một giá trị đi từ đâu đến đâu. Dùng để giải thích khi vấn đáp.
+Bảng này cho thấy một giá trị đi từ đâu đến đâu.
  
 | Giá trị | Sinh ra ở | Truyền vào |
 |---|---|---|
@@ -152,26 +150,10 @@ Thứ tự tạo stack suy ra từ các `!GetAtt`: `network` → `security` → 
  
 ---
  
-## 7. Lưu ý khi dùng và khi vấn đáp
+## 7. Lưu ý
  
 - **Giá trị `Owner` mặc định khác nhau** giữa các file (`huynq` ở `main`, `network`, `compute`; `nguyennp` ở `security`, `database`). Không gây lỗi vì parent luôn truyền `Owner` xuống mọi child, nên giá trị thực tế là giá trị người dùng nhập ở `main`.
 - **`CpuAlarmThreshold` xuất hiện ở hai template** với default khác nhau: `80` ở `database` (alarm RDS), `70` ở `compute` (alarm EC2). Parent không truyền nên không đổi được từ file parameter; muốn đổi phải sửa `Default` trong template hoặc thêm dòng truyền ở `main.yaml`.
 - **`SshAllowedCidr` chỉ kiểm tra định dạng CIDR**, không cấm `0.0.0.0/0`. Khi demo nên dùng `<IP của nhóm>/32` (US-5.4).
 - **`DBPassword` chỉ nhận chữ và số** (8 đến 41 ký tự). Ký tự đặc biệt sẽ bị `AllowedPattern` từ chối ngay khi tạo stack.
 - **`DBName` ở `compute`** không có `Default` để buộc giá trị luôn đến từ parent, nhờ vậy luôn khớp với database thật.
- 
----
- 
-## 8. Checklist đối chiếu (rà ở tuần 4)
- 
-- [x] Liệt kê tên parameter thật của từng template, so với bảng ở trên, không thiếu không thừa:
-  ```bash
-  cfn-lint templates/*.yaml   # đảm bảo template hợp lệ trước
-  for f in templates/*.yaml; do echo "== $f"; \
-    python3 -c "import sys,yaml; yaml.SafeLoader.add_multi_constructor('!', lambda l,s,n: None); \
-    print('\n'.join(yaml.safe_load(open('$f')).get('Parameters',{}).keys()))"; done
-  ```
-- [x] Mọi ô **Default**, **Allowed**, **Ý nghĩa** đã điền (hoặc ghi `—`)
-- [x] Parameter có `NoEcho` được đánh dấu rõ
-- [x] Bảng mục 6 khớp với `main.yaml`
- 

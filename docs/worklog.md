@@ -31,7 +31,7 @@
 
 ---
 
-## Tuần 1 (06/12 – 12/12): Nền tảng & Network
+## Tuần 1 (06/12 – 10/12): Nền tảng & Network
 
 ### Nhật ký chi tiết
 
@@ -57,6 +57,7 @@
 |---|---|---|---|
 | Nguyễn Quang Huy | Network, môi trường & Git | Cài công cụ, tạo repo, tạo S3 bucket, quy ước tên/tag, worklog, chốt tách security.yaml, học CloudFormation, viết và deploy network.yaml | 9 |
 | Ngô Phúc Nguyên | Security | Cài công cụ, tạo S3 bucket, đọc quy ước, worklog, học CloudFormation, viết và deploy thử security.yaml | 8 |
+| **Tổng** | | | **17** |
 
 ### Kết quả & vướng mắc
 - **US đã xong:** US-0.1, US-0.2, US-0.3, US-0.4, US-0.5, US-1.2, US-1.3, US-2.1, US-2.2, US-3.1
@@ -66,7 +67,7 @@
 
 ---
 
-## Tuần 2 (dd/mm – dd/mm): Các child template + Parent
+## Tuần 2 (13/12 - 17/12): Các child template + Parent
 
 ### Nhật ký chi tiết
 
@@ -89,8 +90,9 @@
 
 | Sinh viên | Vai trò | Công việc | Số giờ |
 |---|---|---|---|
-| Nguyễn Quang Huy | Compute, Parent stack | Viết và deploy `compute.yaml` (EC2, UserData); viết `main.yaml` phần Parameters, `NetworkStack`, `ComputeStack`, Outputs; deploy toàn bộ qua nested stack; review chéo `database.yaml` | __ |
-| Ngô Phúc Nguyên | Database, Security (trong parent) | Viết và deploy `database.yaml` (Mappings, Conditions, RDS xóa sạch); bổ sung `SecurityStack`, `DatabaseStack` vào `main.yaml`; review chéo `compute.yaml` | __ |
+| Nguyễn Quang Huy | Compute, Parent stack | Viết và deploy `compute.yaml` (EC2, UserData); viết `main.yaml` phần Parameters, `NetworkStack`, `ComputeStack`, Outputs; deploy toàn bộ qua nested stack; review chéo `database.yaml` | 8.5 |
+| Ngô Phúc Nguyên | Database, Security | Viết và deploy `database.yaml` (Mappings, Conditions, RDS xóa sạch); bổ sung `SecurityStack`, `DatabaseStack` vào `main.yaml`; review chéo `compute.yaml` | 8 |
+| **Tổng** | | | **16.5** |
 
 ### Kết quả & vướng mắc
 - **US đã xong:** US-4.1, US-4.2, US-5.1, US-5.2, US-6.1, US-6.2
@@ -103,7 +105,7 @@
 
 ---
 
-## Tuần 3 (dd/mm – dd/mm): Tích hợp, Monitoring, Multi-region, Change Management
+## Tuần 3 (20/12 - 25/12): Tích hợp, Monitoring, Multi-region, Change Management
 
 ### Nhật ký chi tiết
 
@@ -136,8 +138,9 @@
 
 | Sinh viên | Vai trò | Công việc | Số giờ |
 |---|---|---|---|
-| SV A | | | |
-| SV B | | | |
+| Nguyễn Quang Huy | Compute, tích hợp, multi-region | Chuyển web app sang đọc/ghi RDS (`index.php`, UserData, parameters DB), chứng minh DB private, kiểm tra Security Group, thêm CloudWatch Alarm cho EC2, deploy và xóa nested stack ở 2 region bằng script | 8.75 |
+| Ngô Phúc Nguyên | Monitoring, Automation | Thêm alarm cho RDS (CPU, dung lượng trống), viết và chạy `upload-templates.sh`, `deploy.sh`, `delete.sh`, tạo `parameters/dev-us-east-1.json` và `parameters/dev-us-west-2.json`, deploy nested stack bằng script | 9 |
+| **Tổng** | | | **17.75** |
 
 ### Kết quả & vướng mắc
 - **US đã xong:** US-7.2
@@ -147,22 +150,28 @@
 
 ---
 
-## Tuần 4 (dd/mm – dd/mm): Kiểm thử tổng thể, Tài liệu, Bàn giao
+## Tuần 4 (27/12 - 31/12): Kiểm thử tổng thể, Tài liệu, Bàn giao
 
 ### Nhật ký chi tiết
 
 | Ngày | SV | US | Công việc | Giờ | AI hỗ trợ | Bằng chứng |
 |---|---|---|---|---|---|---|
-| 28/12 | B | US-11.1 | Đọc 5 template (`network`, `security`, `database`, `compute`, `main`), viết `docs/parameters.md` gồm 46 parameter: kiểu, default, allowed, ý nghĩa, nguồn (người dùng / parent / default), bảng luồng truyền parameter và mục lưu ý khi vấn đáp | 2 |  | `docs/parameters.md` |
-| 29/12 | B | US-11.1 | Chạy script đối chiếu trên repo thật (46 parameter, 0 lỗi), tick checklist mục 8, commit, push nhánh `feature/US-11.1-parameters-doc`, mở Pull Request cho SV A review.  | 2 |  | Pull Request US-11.1 |
-| 29/12 – 30/12 | B | US-11.2 | Lấy số liệu chi phí từ Console home và Cost and usage (tháng 12: US$0.05, RDS US$0.04), điền `docs/cost-report.md`: nhật ký Used từng buổi, quyết định tiết kiệm, sự cố, tổng hợp cột SV A từ ảnh nhóm trưởng cung cấp | 0.5 |  | `evidence/week-04/US-11.2_cost-and-usage_us-east-1-A.png`, `evidence/week-04/US-11.2_cost-and-usage_us-east-1-B.png` |
+| 28/12 | B | US-11.1 | Đọc 5 template (`network`, `security`, `database`, `compute`, `main`), viết `docs/parameters.md` gồm 46 parameter: kiểu, default, allowed, ý nghĩa, nguồn (người dùng / parent / default), bảng luồng truyền parameter và mục lưu ý khi vấn đáp | 2 |  | docs/parameters.md |
+| 29/12 | B | US-11.1 | Chạy script đối chiếu trên repo thật (46 parameter, 0 lỗi), tick checklist mục 8, commit, push nhánh `feature/US-11.1-parameters-doc`, mở Pull Request cho SV A review.  | 2 |  | 2ae2a36 |
+| 29/12 – 30/12 | B | US-11.2 | Lấy số liệu chi phí từ Console home và Cost and usage (tháng 12: US$0.05, RDS US$0.04), điền `docs/cost-report.md`: nhật ký Used từng buổi, quyết định tiết kiệm, sự cố, tổng hợp cột SV A từ ảnh nhóm trưởng cung cấp | 0.5 |  | evidence/week-04/US-11.2_cost-and-usage_us-east-1-A.png, evidence/week-04/US-11.2_cost-and-usage_us-east-1-B.png |
+| 29/12 | A | US-10.1 | Deploy `nested-stacks-dev` ở us-east-1, tạo change set đổi `InstanceType` `t3.micro` → `t3.small` trên parent stack, xem preview và JSON changes (`WebServer` báo `Replacement: True` do `SubnetId`, `SecurityGroupIds`, `UserData` chưa tính được lúc preview nested stack), execute change set, chụp ảnh trước và sau | 1.5 | Claude: hướng dẫn các bước trên Console, giải thích kết quả preview, tự thực hiện | evidence/week-03/US-10.1_before_stacks-complete_us-east-1.png, evidence/week-03/US-10.1_before_parameters_us-east-1.png, evidence/week-03/US-10.1_before_ec2-t3micro_us-east-1.png, evidence/week-03/US-10.1_before_web-page_us-east-1.png, evidence/week-03/US-10.1_changeset-parent_us-east-1.png, evidence/week-03/US-10.1_changeset-compute_us-east-1.png, evidence/week-03/US-10.1_after_update-complete_us-east-1.png, evidence/week-03/US-10.1_after_parameters_us-east-1.png, evidence/week-03/US-10.1_after_ec2-t3small_us-east-1.png, evidence/week-03/US-10.1_after_web-page_us-east-1.png |
+| 29/12 | A | US-10.2 | Thêm tay rule TCP 8080 vào WebSG, chạy drift detection trên stack con Security (`DRIFTED`, `WebSG` `MODIFIED`), xem Expected và Actual, xóa rule và chạy lại drift detection ra `IN_SYNC` | 0.5 | Claude: hướng dẫn các bước trên Console, tự thực hiện | evidence/week-03/US-10.2_add-rule-8080_us-east-1.png, evidence/week-03/US-10.2_drifted_us-east-1.png, evidence/week-03/US-10.2_drift-details_us-east-1.png, evidence/week-03/US-10.2_remove-rule-8080_us-east-1.png, evidence/week-03/US-10.2_in-sync_us-east-1.png |
+| 29/12 - 31/12 | A | US-12.1 | Viết báo cáo | 8 | Claude: Dùng AI dựng khung sườn | docs/report/final-project-report.docx |
+| 30/12 - 31/12 | B | US-12.1 | Viết báo cáo | 6 | | docs/report/final-project-report.docx |
+| 31/12 | A | US-12.5 | Kiểm tra và chụp bằng chứng dọn dẹp ở us-east-1 và us-west-2: CloudFormation, EC2, EBS, Elastic IP, RDS và snapshot, VPC, CloudWatch Alarm, S3 bucket giữ lại | 0.5 | | evidence/week-04/US-12.5_cleanup-* (19 ảnh) |
 
 ### Tổng kết tuần
 
 | Sinh viên | Vai trò | Công việc | Số giờ |
 |---|---|---|---|
-| SV A | | | |
-| SV B | | | |
+| Nguyễn Quang Huy | Change management, dọn dẹp, báo cáo | Demo change set (đổi `InstanceType`) và drift detection (rule 8080 trên `WebSG`), kiểm tra và chụp bằng chứng dọn dẹp ở 2 region, viết báo cáo cuối | 10.5 |
+| Ngô Phúc Nguyên | Tài liệu, chi phí, báo cáo | Viết `docs/parameters.md` (46 parameter), viết `docs/cost-report.md`, viết báo cáo cuối | 10.5 |
+| **Tổng** | | | **21** |
 
 ### Kết quả & vướng mắc
 - **US đã xong:**
