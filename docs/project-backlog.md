@@ -462,6 +462,19 @@ Ngoài AC riêng, mọi US viết template chỉ được tính xong khi:
 
 **Tổng ước lượng tuần 4:** khoảng 21–22 giờ cho cả nhóm.
 
+#### US-12.5: Dọn dẹp tài nguyên và chụp bằng chứng
+- **Story:** Là Giảng viên, tôi muốn thấy ảnh chứng minh tài nguyên đã được dọn ở cả 2 region, để xác nhận nhóm không để resource chạy tốn budget.
+- **Ưu tiên:** Must · **Ước lượng:** 1h · **Phụ trách:** A+B
+- **Deliverable:** D7
+- **AC:**
+  - [ ] Ở cả `us-east-1` và `us-west-2`: stack parent + 4 stack con ở trạng thái `DELETE_COMPLETE`
+  - [ ] Không còn EC2 instance đang chạy, EBS volume, Elastic IP
+  - [ ] Không còn RDS instance và RDS snapshot (Manual, System)
+  - [ ] Không còn VPC và CloudWatch Alarm do stack tạo
+  - [ ] Bucket S3 chứa template được giữ lại có chủ đích
+  - [ ] Ảnh thấy rõ Account ID, Region, thời gian; không cắt, không sửa
+- **Bằng chứng:** 19 ảnh `US-12.5_cleanup-*` trong `evidence/week-04/`
+
 ---
 
 ## Bảng truy vết: Deliverable → User Story
